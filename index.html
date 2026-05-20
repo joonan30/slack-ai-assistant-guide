@@ -717,6 +717,7 @@
         </a>
         <nav aria-label="문서 목차">
           <a href="#overview">개요</a>
+          <a href="#professors">활용 예시</a>
           <a href="#prepare">준비</a>
           <a href="#slack">Slack 설정</a>
           <a href="#agent">Codex/Claude</a>
@@ -733,6 +734,7 @@
         <p class="lead">
           이 문서는 Slack 앱을 만들고, 내 컴퓨터에서 작은 Python 프로그램을 켜서,
           Slack 메시지를 Codex나 Claude Code 명령으로 전달하는 가장 단순한 설치 방법을 설명합니다.
+          특히 교수, 연구자, 연구실 운영자가 출장, 세미나, 강의자료, 행정 문서 정리를 맡길 때의 흐름을 공개 가능한 예시로 정리했습니다.
         </p>
         <div class="hero-actions">
           <a class="button" href="#quickstart">바로 시작하기</a>
@@ -789,6 +791,68 @@
           <p>Slack 토큰과 API 키는 `.env`에만 넣고 GitHub에는 올리지 않습니다.</p>
         </div>
       </div>
+
+      <section id="professors">
+        <div class="section-head">
+          <div>
+            <h2>교수님 업무에서 쓰는 방식</h2>
+            <p>아래 예시는 모두 공개용 가상 사례입니다. 실제 이름, Slack ID, 학교 내부 문서, 개인정보가 들어간 파일명은 사용하지 않았습니다.</p>
+          </div>
+          <span class="pill">공개 예시</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>출장과 세미나 준비</h3>
+            <p>출장 폴더에 있는 초청장, 개인정보 동의서, 교통편 PDF, 발표자료 PPTX를 확인해 일정, 준비물, 제출해야 할 문서만 요약하게 합니다.</p>
+          </div>
+          <div class="card">
+            <h3>강의와 연구실 운영</h3>
+            <p>강의 공지, 연구실 회의 메모, 학생에게 보낼 안내문을 Slack DM에서 초안으로 만들되 학생 이름과 학번은 답변에 노출하지 않게 합니다.</p>
+          </div>
+          <div class="card">
+            <h3>메일과 문서 정리</h3>
+            <p>첨부파일을 읽어 할 일, 마감, 회신 필요 여부를 정리합니다. 논문 리뷰처럼 민감한 업무는 규칙 파일에 처리 기준을 적어 둡니다.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>Slack DM 요청 예시</h3>
+            <p>개인정보가 포함된 원문을 그대로 붙여 넣기보다, 로컬 폴더를 보게 하고 답변에서 민감한 값을 빼라고 지시합니다.</p>
+            <div class="code-block">
+              <div class="code-title"><span>교수 업무용 프롬프트</span><button class="copy" data-copy="~/Academic-Work/Meetings/2026-Spring-Seminar 폴더를 확인해서 출장 일정, 준비물, 제출해야 할 문서만 요약해줘. 이름, 전화번호, 주민번호, 계좌번호는 답변에 쓰지 마.">복사</button></div>
+              <pre><code>~/Academic-Work/Meetings/2026-Spring-Seminar 폴더를 확인해서
+출장 일정, 준비물, 제출해야 할 문서만 요약해줘.
+이름, 전화번호, 주민번호, 계좌번호는 답변에 쓰지 마.</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-title"><span>강의 공지 초안</span><button class="copy" data-copy="강의자료 폴더의 이번 주 슬라이드를 보고 학생들에게 보낼 공지 초안을 5줄 이내로 써줘. 개인 학생 이름은 언급하지 마.">복사</button></div>
+              <pre><code>강의자료 폴더의 이번 주 슬라이드를 보고
+학생들에게 보낼 공지 초안을 5줄 이내로 써줘.
+개인 학생 이름은 언급하지 마.</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>규칙 파일 예시</h3>
+            <p>반복되는 업무 방식은 작업 폴더의 `AGENTS.md` 같은 규칙 파일에 적어 둡니다. 그러면 매번 길게 설명하지 않아도 비서가 같은 기준으로 처리합니다. 전체 예시는 <a href="templates/academic-rules.example.md">교수 업무용 규칙 템플릿</a>에서 볼 수 있습니다.</p>
+            <div class="code-block">
+              <div class="code-title"><span>공개 가능한 AGENTS.md 예시</span><button class="copy" data-copy="# 교수 업무 비서 규칙&#10;- 답변에는 학생 이름, 학번, 전화번호, 계좌번호를 쓰지 않는다.&#10;- 출장 폴더에서는 일정, 교통편, 제출 문서, 발표자료 점검 항목만 요약한다.&#10;- 캘린더 추가는 사용자가 명시적으로 요청한 일정만 한다.&#10;- 논문 피어리뷰 요청은 공개 답변에서 논문 제목과 저자 정보를 생략한다.&#10;- 확실하지 않은 내용은 추정하지 말고 확인이 필요한 항목으로 표시한다.">복사</button></div>
+              <pre><code># 교수 업무 비서 규칙
+- 답변에는 학생 이름, 학번, 전화번호, 계좌번호를 쓰지 않는다.
+- 출장 폴더에서는 일정, 교통편, 제출 문서, 발표자료 점검 항목만 요약한다.
+- 캘린더 추가는 사용자가 명시적으로 요청한 일정만 한다.
+- 논문 피어리뷰 요청은 공개 답변에서 논문 제목과 저자 정보를 생략한다.
+- 확실하지 않은 내용은 추정하지 말고 확인이 필요한 항목으로 표시한다.</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="warning" style="margin-top:16px">
+          공개 저장소에는 실제 출장 폴더 구조, 개인정보 동의서 원본, 내부 회의록, 실제 Slack 대화 로그를 넣지 않습니다. 예시는 항상 가상 이름과 가상 경로로 바꿔서 작성하세요.
+        </div>
+      </section>
 
       <section id="quickstart">
         <div class="section-head">

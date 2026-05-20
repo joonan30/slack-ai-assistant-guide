@@ -1,6 +1,6 @@
 # Slack AI Assistant Guide
 
-Slack DM으로 Codex 또는 Claude Code를 호출하는 개인 AI 비서 설치 매뉴얼입니다.
+Slack DM으로 Codex 또는 Claude Code를 호출하는 개인 AI 비서 설치 매뉴얼입니다. 교수, 연구자, 연구실 운영자가 출장, 세미나, 강의자료, 행정 문서 정리에 활용하는 흐름을 개인정보 없는 공개 예시로 포함했습니다.
 
 웹사이트: https://joonan30.github.io/slack-ai-assistant-guide/
 
@@ -24,6 +24,7 @@ GitHub 저장소: https://github.com/joonan30/slack-ai-assistant-guide
 - `templates/requirements.txt`: Python 의존성
 - `templates/run.sh`: 실행 스크립트
 - `templates/launch-agent.example.plist`: macOS 자동 실행 예시
+- `templates/academic-rules.example.md`: 교수 업무용 공개 규칙 파일 예시
 
 ## 로컬에서 보기
 
@@ -41,4 +42,5 @@ cp templates/bridge.py ~/ai-slack-assistant/
 cp templates/env.example ~/ai-slack-assistant/
 cp templates/requirements.txt ~/ai-slack-assistant/
 cp templates/run.sh ~/ai-slack-assistant/
+cp templates/academic-rules.example.md ~/ai-slack-assistant/AGENTS.md
 ```
