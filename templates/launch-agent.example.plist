@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.ai-slack-assistant</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/yourname/ai-slack-assistant/run.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/yourname/ai-slack-assistant</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/yourname/ai-slack-assistant/launchd.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/yourname/ai-slack-assistant/launchd.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slack AI 비서 설치 매뉴얼</title>
+  <meta name="description" content="Slack에서 Codex 또는 Claude Code를 개인 AI 비서처럼 쓰기 위한 초보자용 설치 매뉴얼">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16201d;
+      --muted: #5f6f69;
+      --line: #d8e1dc;
+      --paper: #f7f4ee;
+      --panel: #fffdf8;
+      --panel-strong: #eef5f1;
+      --green: #246b52;
+      --green-2: #dbece3;
+      --teal: #166a73;
+      --blue: #315f9f;
+      --yellow: #f2c94c;
+      --red: #b64f3c;
+      --shadow: 0 18px 50px rgba(38, 51, 45, .13);
+      --radius: 8px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 248, .92), rgba(247, 244, 238, .98)),
+        repeating-linear-gradient(0deg, rgba(22, 32, 29, .035), rgba(22, 32, 29, .035) 1px, transparent 1px, transparent 36px);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code,
+    pre {
+      font-family: var(--mono);
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 244, 238, .84);
+      border-bottom: 1px solid rgba(216, 225, 220, .82);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, var(--green), var(--teal));
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+    }
+
+    .mark::before,
+    .mark::after {
+      content: "";
+      position: absolute;
+      background: #fffdf8;
+      opacity: .92;
+    }
+
+    .mark::before {
+      width: 16px;
+      height: 3px;
+      left: 8px;
+      top: 10px;
+      border-radius: 3px;
+    }
+
+    .mark::after {
+      width: 11px;
+      height: 3px;
+      left: 8px;
+      top: 18px;
+      border-radius: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      background: rgba(36, 107, 82, .08);
+      text-decoration: none;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 62px 22px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--green);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      max-width: 720px;
+      color: #394842;
+      font-size: clamp(17px, 1.7vw, 21px);
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 10px 22px rgba(36, 107, 82, .22);
+      cursor: pointer;
+    }
+
+    .button:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: transparent;
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .diagram {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      border: 1px solid #cbd8d2;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fbfaf6;
+    }
+
+    .screen-top {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      background: #eef4f0;
+      border-bottom: 1px solid #d8e1dc;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d46b57;
+    }
+
+    .dot:nth-child(2) {
+      background: #d8b548;
+    }
+
+    .dot:nth-child(3) {
+      background: #4f9e73;
+    }
+
+    .flow {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .node {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid #dbe5df;
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+
+    .hero > *,
+    .node > *,
+    .section-head > *,
+    .step > *,
+    .card,
+    .diagram,
+    .screen {
+      min-width: 0;
+    }
+
+    .node-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      background: var(--blue);
+    }
+
+    .node:nth-child(2) .node-icon {
+      background: var(--green);
+    }
+
+    .node:nth-child(3) .node-icon {
+      background: var(--teal);
+    }
+
+    .node strong {
+      display: block;
+      line-height: 1.25;
+      font-size: 15px;
+    }
+
+    .node span {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px 76px;
+    }
+
+    .notice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 42px;
+    }
+
+    .notice {
+      background: rgba(255, 253, 248, .88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      margin-top: 52px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 720px) auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.12;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      text-wrap: pretty;
+    }
+
+    .pill {
+      justify-self: end;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--green-2);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(38, 51, 45, .07);
+    }
+
+    .card h3 {
+      margin: 0 0 9px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 14px;
+      counter-reset: steps;
+    }
+
+    .step {
+      counter-increment: steps;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(38, 51, 45, .06);
+    }
+
+    .step::before {
+      content: counter(steps);
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .step p,
+    .step li {
+      color: var(--muted);
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .step p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .code-block {
+      position: relative;
+      margin: 12px 0 0;
+      background: #17211e;
+      color: #ecf5f0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #0d1714;
+    }
+
+    .code-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 10px 9px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      color: #c3d2cc;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .copy {
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .08);
+      color: #f7fbf9;
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    pre {
+      margin: 0;
+      padding: 15px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .76);
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    .check span {
+      color: var(--muted);
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .warning {
+      border-left: 4px solid var(--red);
+      background: #fff8f5;
+      padding: 14px 16px;
+      border-radius: 8px;
+      color: #5d332a;
+    }
+
+    .ok {
+      border-left: 4px solid var(--green);
+      background: #f3fbf6;
+      padding: 14px 16px;
+      border-radius: 8px;
+      color: #244a3d;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-list a {
+      display: block;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      font-weight: 800;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 22px 48px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .grid-3,
+      .notice-row,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .pill {
+        justify-self: start;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner,
+      .hero,
+      main {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 6px 7px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .step::before {
+        width: 38px;
+        height: 38px;
+      }
+
+      .node {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .node-icon {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .button,
+      .tab,
+      nav a {
+        transition: transform .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="처음으로">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Slack AI 비서</span>
+        </a>
+        <nav aria-label="문서 목차">
+          <a href="#overview">개요</a>
+          <a href="#prepare">준비</a>
+          <a href="#slack">Slack 설정</a>
+          <a href="#agent">Codex/Claude</a>
+          <a href="#run">실행</a>
+          <a href="#security">보안</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">초보자용 설치 매뉴얼</div>
+        <h1>Slack DM으로 Codex 또는 Claude Code를 부르는 개인 AI 비서 만들기</h1>
+        <p class="lead">
+          이 문서는 Slack 앱을 만들고, 내 컴퓨터에서 작은 Python 프로그램을 켜서,
+          Slack 메시지를 Codex나 Claude Code 명령으로 전달하는 가장 단순한 설치 방법을 설명합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#quickstart">바로 시작하기</a>
+          <a class="button secondary" href="templates/bridge.py">브리지 템플릿 보기</a>
+        </div>
+      </div>
+
+      <aside class="diagram" aria-label="Slack AI 비서 작동 구조">
+        <div class="screen">
+          <div class="screen-top" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="flow">
+            <div class="node">
+              <div class="node-icon">S</div>
+              <div>
+                <strong>Slack DM</strong>
+                <span>사용자가 비서에게 메시지를 보냅니다.</span>
+              </div>
+            </div>
+            <div class="node">
+              <div class="node-icon">B</div>
+              <div>
+                <strong>Bridge</strong>
+                <span>내 컴퓨터의 Python 프로그램이 메시지를 받습니다.</span>
+              </div>
+            </div>
+            <div class="node">
+              <div class="node-icon">AI</div>
+              <div>
+                <strong>Codex 또는 Claude</strong>
+                <span>선택한 CLI가 작업하고 답장을 돌려줍니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <div class="notice-row" id="overview">
+        <div class="notice">
+          <strong>서버가 꼭 필요하지 않습니다</strong>
+          <p>Socket Mode를 쓰면 공개 웹주소나 포트 개방 없이 내 컴퓨터에서 Slack 이벤트를 받을 수 있습니다.</p>
+        </div>
+        <div class="notice">
+          <strong>둘 중 하나만 고르면 됩니다</strong>
+          <p>Codex를 쓸 사람은 Codex CLI, Claude를 쓸 사람은 Claude Code CLI만 설치하면 됩니다.</p>
+        </div>
+        <div class="notice">
+          <strong>비밀값은 절대 공유하지 않습니다</strong>
+          <p>Slack 토큰과 API 키는 `.env`에만 넣고 GitHub에는 올리지 않습니다.</p>
+        </div>
+      </div>
+
+      <section id="quickstart">
+        <div class="section-head">
+          <div>
+            <h2>전체 순서</h2>
+            <p>처음 해보는 사람은 아래 순서대로 하나씩 진행하면 됩니다. 막히면 마지막 점검표부터 확인하세요.</p>
+          </div>
+          <span class="pill">예상 시간 30-60분</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Slack 앱 만들기</h3>
+            <p>Slack API 화면에서 앱을 만들고 DM 이벤트, Bot 권한, Socket Mode를 켭니다.</p>
+          </div>
+          <div class="card">
+            <h3>2. AI CLI 로그인</h3>
+            <p>Codex 또는 Claude Code를 설치하고 터미널에서 한 번 로그인합니다.</p>
+          </div>
+          <div class="card">
+            <h3>3. 브리지 실행</h3>
+            <p>토큰을 `.env`에 넣고 Python 브리지를 켜면 Slack DM으로 요청할 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prepare">
+        <div class="section-head">
+          <div>
+            <h2>준비물</h2>
+            <p>아래 항목이 있어야 설치가 깔끔합니다. 모르면 일단 체크하지 말고 다음 단계에서 확인하세요.</p>
+          </div>
+          <span class="pill">기본 확인</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>필요한 계정</h3>
+            <div class="checklist">
+              <label class="check"><input type="checkbox"><span>Slack 워크스페이스에 앱을 설치할 권한이 있습니다.</span></label>
+              <label class="check"><input type="checkbox"><span>Codex를 쓸 경우 ChatGPT 계정 또는 OpenAI API 키가 있습니다.</span></label>
+              <label class="check"><input type="checkbox"><span>Claude를 쓸 경우 Claude Code 사용 권한 또는 Anthropic API 접근 권한이 있습니다.</span></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>필요한 프로그램</h3>
+            <div class="code-block">
+              <div class="code-title"><span>터미널에서 확인</span><button class="copy" data-copy="node -v&#10;npm -v&#10;python3 --version">복사</button></div>
+              <pre><code>node -v
+npm -v
+python3 --version</code></pre>
+            </div>
+            <p style="margin-top:12px">Node.js 18 이상, Python 3.10 이상이면 충분합니다. macOS에서는 터미널 앱을 열어 위 명령을 붙여 넣으면 됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="slack">
+        <div class="section-head">
+          <div>
+            <h2>Slack 앱 설정</h2>
+            <p>Slack 앱은 메시지를 받을 “비서 계정”입니다. 아래 이름은 예시이므로 원하는 이름으로 바꿔도 됩니다.</p>
+          </div>
+          <span class="pill">Slack API</span>
+        </div>
+
+        <div class="step-list">
+          <article class="step">
+            <div>
+              <h3>Slack 앱을 새로 만듭니다</h3>
+              <p><a href="https://api.slack.com/apps" target="_blank" rel="noreferrer">api.slack.com/apps</a>에서 <strong>Create New App</strong>을 누르고 <strong>From scratch</strong>를 선택합니다.</p>
+              <ul>
+                <li>App Name: 예를 들어 `AI Assistant`</li>
+                <li>Workspace: 사용할 Slack 워크스페이스</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>Socket Mode를 켭니다</h3>
+              <p><strong>Settings > Socket Mode</strong>에서 Enable Socket Mode를 켭니다. 이어서 App-Level Token을 만들 때 scope는 `connections:write`를 선택합니다.</p>
+              <div class="ok">나중에 `.env`에 넣을 `xapp-...` 토큰이 여기에서 나옵니다.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>DM 메시지 이벤트를 구독합니다</h3>
+              <p><strong>Features > Event Subscriptions</strong>에서 Enable Events를 켠 뒤, <strong>Subscribe to bot events</strong>에 아래 이벤트를 추가합니다.</p>
+              <ul>
+                <li>`message.im`: 비서와 1:1 DM을 주고받기 위한 필수 이벤트</li>
+                <li>`app_mention`: 채널에서 `@비서`로 부를 때만 필요</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>Bot Token Scopes를 추가합니다</h3>
+              <p><strong>Features > OAuth & Permissions > Bot Token Scopes</strong>에서 아래 권한을 추가합니다.</p>
+              <ul>
+                <li>`chat:write`: 답장을 보내기 위해 필요</li>
+                <li>`im:history`: DM 내용을 읽기 위해 필요</li>
+                <li>`im:read`: DM 채널 정보를 읽기 위해 필요</li>
+                <li>`im:write`: 필요할 때 DM 채널을 열기 위해 사용</li>
+                <li>`app_mentions:read`: 채널 멘션까지 받을 때만 필요</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>앱을 워크스페이스에 설치합니다</h3>
+              <p><strong>OAuth & Permissions</strong> 화면의 <strong>Install to Workspace</strong>를 누릅니다. 설치 후 나오는 Bot User OAuth Token을 복사합니다.</p>
+              <div class="ok">`.env`에 넣을 `xoxb-...` 토큰이 여기에서 나옵니다.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="agent">
+        <div class="section-head">
+          <div>
+            <h2>Codex 또는 Claude 선택</h2>
+            <p>한 컴퓨터에 둘 다 설치해도 되지만, 처음에는 하나만 고르는 편이 문제를 줄입니다.</p>
+          </div>
+          <span class="pill">AI CLI</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="AI CLI 선택">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="codex-panel" id="codex-tab">Codex</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="claude-panel" id="claude-tab">Claude Code</button>
+        </div>
+
+        <div class="tab-panel" id="codex-panel" role="tabpanel" aria-labelledby="codex-tab">
+          <div class="card">
+            <h3>Codex CLI 설치</h3>
+            <p>OpenAI 공식 문서 기준으로 npm 설치 후 `codex`를 한 번 실행해 로그인합니다.</p>
+            <div class="code-block">
+              <div class="code-title"><span>Codex 설치와 로그인</span><button class="copy" data-copy="npm i -g @openai/codex&#10;codex">복사</button></div>
+              <pre><code>npm i -g @openai/codex
+codex</code></pre>
+            </div>
+            <p style="margin-top:12px">브리지에서는 `codex exec`를 사용합니다. 처음에는 작업 폴더 안에서만 쓰도록 `workspace-write` 권한으로 시작하는 것을 권합니다.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" hidden>
+          <div class="card">
+            <h3>Claude Code 설치</h3>
+            <p>Anthropic 공식 문서 기준으로 Node.js 18 이상이 필요합니다. `sudo npm install -g`는 권한 문제를 만들 수 있으니 피합니다.</p>
+            <div class="code-block">
+              <div class="code-title"><span>Claude Code 설치와 로그인</span><button class="copy" data-copy="npm install -g @anthropic-ai/claude-code&#10;claude">복사</button></div>
+              <pre><code>npm install -g @anthropic-ai/claude-code
+claude</code></pre>
+            </div>
+            <p style="margin-top:12px">브리지에서는 `claude -p`를 사용합니다. 자동 작업 권한은 처음부터 넓게 열지 말고 필요한 도구만 허용하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="run">
+        <div class="section-head">
+          <div>
+            <h2>브리지 설치와 실행</h2>
+            <p>아래 명령은 이 저장소의 템플릿을 내려받아 실행하는 흐름입니다. `AI_BACKEND` 값만 `codex` 또는 `claude`로 고르면 됩니다.</p>
+          </div>
+          <span class="pill">로컬 실행</span>
+        </div>
+
+        <div class="step-list">
+          <article class="step">
+            <div>
+              <h3>작업 폴더를 만듭니다</h3>
+              <div class="code-block">
+                <div class="code-title"><span>폴더 만들기</span><button class="copy" data-copy="mkdir -p ~/ai-slack-assistant&#10;cd ~/ai-slack-assistant">복사</button></div>
+                <pre><code>mkdir -p ~/ai-slack-assistant
+cd ~/ai-slack-assistant</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>템플릿 파일을 받습니다</h3>
+              <p>GitHub 저장소를 내려받은 뒤 `templates` 폴더의 파일을 작업 폴더로 복사합니다. Git을 쓸 수 있으면 아래 명령이 가장 빠릅니다.</p>
+              <div class="code-block">
+                <div class="code-title"><span>템플릿 복사</span><button class="copy" data-copy="git clone https://github.com/joonan30/slack-ai-assistant-guide.git /tmp/slack-ai-assistant-guide&#10;cp /tmp/slack-ai-assistant-guide/templates/bridge.py ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/env.example ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/requirements.txt ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/run.sh ~/ai-slack-assistant/&#10;cd ~/ai-slack-assistant">복사</button></div>
+                <pre><code>git clone https://github.com/joonan30/slack-ai-assistant-guide.git /tmp/slack-ai-assistant-guide
+cp /tmp/slack-ai-assistant-guide/templates/bridge.py ~/ai-slack-assistant/
+cp /tmp/slack-ai-assistant-guide/templates/env.example ~/ai-slack-assistant/
+cp /tmp/slack-ai-assistant-guide/templates/requirements.txt ~/ai-slack-assistant/
+cp /tmp/slack-ai-assistant-guide/templates/run.sh ~/ai-slack-assistant/
+cd ~/ai-slack-assistant</code></pre>
+              </div>
+              <p style="margin-top:12px">Git을 모르면 아래 네 파일을 하나씩 열어 같은 이름으로 `~/ai-slack-assistant` 폴더에 저장해도 됩니다.</p>
+              <ul>
+                <li><a href="templates/bridge.py">templates/bridge.py</a></li>
+                <li><a href="templates/env.example">templates/env.example</a></li>
+                <li><a href="templates/requirements.txt">templates/requirements.txt</a></li>
+                <li><a href="templates/run.sh">templates/run.sh</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>Python 가상환경을 준비합니다</h3>
+              <div class="code-block">
+                <div class="code-title"><span>의존성 설치</span><button class="copy" data-copy="python3 -m venv .venv&#10;source .venv/bin/activate&#10;python -m pip install -r requirements.txt">복사</button></div>
+                <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>비밀 토큰을 `.env`에 넣습니다</h3>
+              <p>`env.example`을 `.env`로 복사한 뒤, Slack에서 받은 `xoxb-...`, `xapp-...` 값을 붙여 넣습니다.</p>
+              <div class="code-block">
+                <div class="code-title"><span>.env 만들기</span><button class="copy" data-copy="cp env.example .env&#10;nano .env">복사</button></div>
+                <pre><code>cp env.example .env
+nano .env</code></pre>
+              </div>
+              <div class="warning" style="margin-top:12px">`.env` 파일은 비밀번호 보관함처럼 취급하세요. GitHub, Slack, 문서, 캡처 화면에 올리지 않습니다.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
+              <h3>실행합니다</h3>
+              <div class="code-block">
+                <div class="code-title"><span>브리지 시작</span><button class="copy" data-copy="chmod +x run.sh&#10;./run.sh">복사</button></div>
+                <pre><code>chmod +x run.sh
+./run.sh</code></pre>
+              </div>
+              <p style="margin-top:12px">터미널이 켜져 있는 동안 Slack DM이 작동합니다. Slack에서 앱에게 “안녕”이라고 보내서 답장이 오면 성공입니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="security">
+        <div class="section-head">
+          <div>
+            <h2>공유 전 보안 점검</h2>
+            <p>AI 비서는 내 컴퓨터에서 명령을 실행할 수 있으므로, 공개 배포 전에는 아래 항목을 꼭 확인합니다.</p>
+          </div>
+          <span class="pill">필수 점검</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>GitHub에 올리면 안 되는 것</h3>
+            <ul>
+              <li>Slack `xoxb-...`, `xapp-...` 토큰</li>
+              <li>OpenAI, Anthropic API 키</li>
+              <li>개인 Slack 채널 ID, 사용자 ID, 내부 업무 규칙</li>
+              <li>로그 파일, SQLite 상태 파일, 실제 대화 내용</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>권한을 줄이는 기본 원칙</h3>
+            <ul>
+              <li>처음에는 개인 DM만 받습니다.</li>
+              <li>채널 멘션은 꼭 필요할 때만 켭니다.</li>
+              <li>작업 폴더를 좁게 지정합니다.</li>
+              <li>위험한 명령을 자동 허용하지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>마지막 점검표</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Slack 앱에 `message.im` 이벤트가 들어 있습니다.</span></label>
+            <label class="check"><input type="checkbox"><span>Socket Mode가 켜져 있고 `xapp-...` 토큰을 만들었습니다.</span></label>
+            <label class="check"><input type="checkbox"><span>Bot Token Scopes에 `chat:write`, `im:history`, `im:read`, `im:write`가 있습니다.</span></label>
+            <label class="check"><input type="checkbox"><span>`AI_BACKEND`가 `codex` 또는 `claude`로 정확히 적혀 있습니다.</span></label>
+            <label class="check"><input type="checkbox"><span>`.env`가 `.gitignore`에 들어 있고 GitHub에 올라가지 않았습니다.</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources">
+        <div class="section-head">
+          <div>
+            <h2>공식 문서</h2>
+            <p>설치 명령과 Slack 설정은 아래 공식 문서를 기준으로 작성했습니다.</p>
+          </div>
+        </div>
+        <div class="source-list">
+          <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noreferrer">OpenAI Codex CLI 문서</a>
+          <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noreferrer">Anthropic Claude Code 설치 문서</a>
+          <a href="https://docs.slack.dev/apis/events-api/using-socket-mode/" target="_blank" rel="noreferrer">Slack Socket Mode 문서</a>
+          <a href="https://docs.slack.dev/tools/python-slack-sdk/socket-mode/" target="_blank" rel="noreferrer">Slack Python SDK Socket Mode 문서</a>
+          <a href="https://docs.anthropic.com/en/docs/claude-code/cli-usage" target="_blank" rel="noreferrer">Claude Code CLI reference</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      이 매뉴얼은 공개 공유용 템플릿입니다. 개인 토큰, 업무 규칙, 실제 대화 로그는 포함하지 않습니다.
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', 'false'));
+        panels.forEach((panel) => panel.hidden = true);
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
+      });
+    });
+
+    document.querySelectorAll('.copy').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const text = button.dataset.copy || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const oldText = button.textContent;
+          button.textContent = '복사됨';
+          window.setTimeout(() => button.textContent = oldText, 1100);
+        } catch {
+          button.textContent = '실패';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
