@@ -841,7 +841,7 @@
 npm -v
 python3 --version</code></pre>
             </div>
-            <p style="margin-top:12px">Node.js 18 이상, Python 3.10 이상이면 충분합니다. macOS에서는 터미널 앱을 열어 위 명령을 붙여 넣으면 됩니다.</p>
+            <p style="margin-top:12px">Codex를 npm으로 설치하려면 Node.js 18 이상과 npm이 필요합니다. 브리지는 Python 3.10 이상을 사용합니다. Claude Code는 공식 네이티브 설치를 쓰면 Node 없이도 설치할 수 있습니다.</p>
           </div>
         </div>
       </section>
@@ -869,6 +869,14 @@ python3 --version</code></pre>
 
           <article class="step">
             <div>
+              <h3>앱에게 DM을 보낼 수 있게 합니다</h3>
+              <p><strong>Features > App Home</strong>에서 <strong>Show Tabs > Messages Tab</strong>을 켭니다. 이어서 <strong>Allow users to send Slash commands and messages from the messages tab</strong>도 켭니다.</p>
+              <div class="ok">이 설정이 꺼져 있으면 사용자가 비서 앱과 1:1 대화를 시작하지 못할 수 있습니다.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div>
               <h3>Socket Mode를 켭니다</h3>
               <p><strong>Settings > Socket Mode</strong>에서 Enable Socket Mode를 켭니다. 이어서 App-Level Token을 만들 때 scope는 `connections:write`를 선택합니다.</p>
               <div class="ok">나중에 `.env`에 넣을 `xapp-...` 토큰이 여기에서 나옵니다.</div>
@@ -889,7 +897,7 @@ python3 --version</code></pre>
           <article class="step">
             <div>
               <h3>Bot Token Scopes를 추가합니다</h3>
-              <p><strong>Features > OAuth & Permissions > Bot Token Scopes</strong>에서 아래 권한을 추가합니다.</p>
+              <p><strong>Features > OAuth &amp; Permissions > Bot Token Scopes</strong>에서 아래 권한을 추가합니다.</p>
               <ul>
                 <li>`chat:write`: 답장을 보내기 위해 필요</li>
                 <li>`im:history`: DM 내용을 읽기 위해 필요</li>
@@ -903,7 +911,7 @@ python3 --version</code></pre>
           <article class="step">
             <div>
               <h3>앱을 워크스페이스에 설치합니다</h3>
-              <p><strong>OAuth & Permissions</strong> 화면의 <strong>Install to Workspace</strong>를 누릅니다. 설치 후 나오는 Bot User OAuth Token을 복사합니다.</p>
+              <p><strong>OAuth &amp; Permissions</strong> 화면의 <strong>Install to Workspace</strong>를 누릅니다. 설치 후 나오는 Bot User OAuth Token을 복사합니다.</p>
               <div class="ok">`.env`에 넣을 `xoxb-...` 토큰이 여기에서 나옵니다.</div>
             </div>
           </article>
@@ -940,13 +948,13 @@ codex</code></pre>
         <div class="tab-panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" hidden>
           <div class="card">
             <h3>Claude Code 설치</h3>
-            <p>Anthropic 공식 문서 기준으로 Node.js 18 이상이 필요합니다. `sudo npm install -g`는 권한 문제를 만들 수 있으니 피합니다.</p>
+            <p>Anthropic 공식 문서는 macOS, Linux, WSL에서 네이티브 설치를 권장합니다. 터미널에 아래 명령을 붙여 넣고, 설치가 끝나면 `claude`를 실행해 로그인합니다.</p>
             <div class="code-block">
-              <div class="code-title"><span>Claude Code 설치와 로그인</span><button class="copy" data-copy="npm install -g @anthropic-ai/claude-code&#10;claude">복사</button></div>
-              <pre><code>npm install -g @anthropic-ai/claude-code
+              <div class="code-title"><span>Claude Code 설치와 로그인</span><button class="copy" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;claude">복사</button></div>
+              <pre><code>curl -fsSL https://claude.ai/install.sh | bash
 claude</code></pre>
             </div>
-            <p style="margin-top:12px">브리지에서는 `claude -p`를 사용합니다. 자동 작업 권한은 처음부터 넓게 열지 말고 필요한 도구만 허용하세요.</p>
+            <p style="margin-top:12px">npm으로 설치해야 하는 환경이라면 `npm install -g @anthropic-ai/claude-code`도 공식 지원됩니다. 이 경우 `sudo npm install -g`는 권한 문제와 보안 위험이 있어 피하세요. 브리지에서는 `claude -p`를 사용합니다.</p>
           </div>
         </div>
       </section>
@@ -963,35 +971,26 @@ claude</code></pre>
         <div class="step-list">
           <article class="step">
             <div>
-              <h3>작업 폴더를 만듭니다</h3>
+              <h3>이 저장소를 내려받습니다</h3>
+              <p>Git이 설치되어 있으면 아래 명령을 씁니다. Git이 낯설면 GitHub 페이지에서 <strong>Code > Download ZIP</strong>으로 받아도 됩니다.</p>
               <div class="code-block">
-                <div class="code-title"><span>폴더 만들기</span><button class="copy" data-copy="mkdir -p ~/ai-slack-assistant&#10;cd ~/ai-slack-assistant">복사</button></div>
-                <pre><code>mkdir -p ~/ai-slack-assistant
-cd ~/ai-slack-assistant</code></pre>
+                <div class="code-title"><span>저장소 받기</span><button class="copy" data-copy="git clone https://github.com/joonan30/slack-ai-assistant-guide.git&#10;cd slack-ai-assistant-guide">복사</button></div>
+                <pre><code>git clone https://github.com/joonan30/slack-ai-assistant-guide.git
+cd slack-ai-assistant-guide</code></pre>
               </div>
             </div>
           </article>
 
           <article class="step">
             <div>
-              <h3>템플릿 파일을 받습니다</h3>
-              <p>GitHub 저장소를 내려받은 뒤 `templates` 폴더의 파일을 작업 폴더로 복사합니다. Git을 쓸 수 있으면 아래 명령이 가장 빠릅니다.</p>
+              <h3>실행 폴더를 만들고 템플릿을 복사합니다</h3>
+              <p>비서 프로그램은 `~/ai-slack-assistant` 폴더에서 실행합니다. 공개 저장소와 실제 토큰이 들어가는 실행 폴더를 분리해 두면 실수로 비밀값을 올릴 위험이 줄어듭니다.</p>
               <div class="code-block">
-                <div class="code-title"><span>템플릿 복사</span><button class="copy" data-copy="git clone https://github.com/joonan30/slack-ai-assistant-guide.git /tmp/slack-ai-assistant-guide&#10;cp /tmp/slack-ai-assistant-guide/templates/bridge.py ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/env.example ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/requirements.txt ~/ai-slack-assistant/&#10;cp /tmp/slack-ai-assistant-guide/templates/run.sh ~/ai-slack-assistant/&#10;cd ~/ai-slack-assistant">복사</button></div>
-                <pre><code>git clone https://github.com/joonan30/slack-ai-assistant-guide.git /tmp/slack-ai-assistant-guide
-cp /tmp/slack-ai-assistant-guide/templates/bridge.py ~/ai-slack-assistant/
-cp /tmp/slack-ai-assistant-guide/templates/env.example ~/ai-slack-assistant/
-cp /tmp/slack-ai-assistant-guide/templates/requirements.txt ~/ai-slack-assistant/
-cp /tmp/slack-ai-assistant-guide/templates/run.sh ~/ai-slack-assistant/
+                <div class="code-title"><span>템플릿 복사</span><button class="copy" data-copy="mkdir -p ~/ai-slack-assistant ~/ai-slack-workspace&#10;cp templates/bridge.py templates/env.example templates/requirements.txt templates/run.sh ~/ai-slack-assistant/&#10;cd ~/ai-slack-assistant">복사</button></div>
+                <pre><code>mkdir -p ~/ai-slack-assistant ~/ai-slack-workspace
+cp templates/bridge.py templates/env.example templates/requirements.txt templates/run.sh ~/ai-slack-assistant/
 cd ~/ai-slack-assistant</code></pre>
               </div>
-              <p style="margin-top:12px">Git을 모르면 아래 네 파일을 하나씩 열어 같은 이름으로 `~/ai-slack-assistant` 폴더에 저장해도 됩니다.</p>
-              <ul>
-                <li><a href="templates/bridge.py">templates/bridge.py</a></li>
-                <li><a href="templates/env.example">templates/env.example</a></li>
-                <li><a href="templates/requirements.txt">templates/requirements.txt</a></li>
-                <li><a href="templates/run.sh">templates/run.sh</a></li>
-              </ul>
             </div>
           </article>
 

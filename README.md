@@ -2,6 +2,10 @@
 
 Slack DM으로 Codex 또는 Claude Code를 호출하는 개인 AI 비서 설치 매뉴얼입니다.
 
+웹사이트: https://joonan30.github.io/slack-ai-assistant-guide/
+
+GitHub 저장소: https://github.com/joonan30/slack-ai-assistant-guide
+
 ## 공개 범위
 
 이 저장소에는 공개 가능한 문서와 템플릿만 들어 있습니다.
